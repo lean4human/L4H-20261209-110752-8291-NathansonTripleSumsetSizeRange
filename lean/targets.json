@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-110752-8291-NathansonTripleSumsetSizeRange",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 6$, Problem 8 asks for the possible values of $|3A|$ as $A$ ranges over the $k$-element subsets of an ordered additive abelian group $G$. Writing $R_G(3,k)$ for this set of sizes, the exact range for nontrivial $G$ is\n\n$$\nR_G(3,k)=\\{3k-2\\}\\cup[3k,\\binom{k+2}{3}].\n$$\n\nFor the trivial group, $R_G(3,k)=\\varnothing$.",
+          "title": "Nathanson’s Problem 8 on triple-sumset sizes in ordered abelian groups",
+          "value": "The classification shows that 3k − 1 is the only gap between the minimum and maximum triple-sumset sizes."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 6$，第 8 题要求确定有序加法阿贝尔群 $G$ 的所有 $k$ 元子集 $A$ 的三重和集大小 $|3A|$ 能取哪些值。以 $R_G(3,k)$ 记这些大小组成的集合。当 $G$ 非平凡时，精确范围为\n\n$$\nR_G(3,k)=\\{3k-2\\}\\cup[3k,\\binom{k+2}{3}].\n$$\n\n当 $G$ 是平凡群时，$R_G(3,k)=\\varnothing$。",
+          "title": "Nathanson 第 8 题：有序阿贝尔群中三重和集的大小范围",
+          "value": "这一分类表明，三重和集从最小到最大可达大小之间，唯一缺失的整数是 3k − 1。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Melvyn B. Nathanson"
+        ],
+        "locator": "arXiv:2411.02365v5, p. 14, §5, Problem 8. See pp. 1–2 for the definitions and p. 11 for the ordered-group hypothesis. The integer formula is stated in arXiv:2603.15556v4, p. 5, §6, Theorem 3, credited to Isaac Rajagopal.",
+        "path": "README.md",
+        "prior_credit": "Melvyn B. Nathanson posed Problem 8 for ordered additive abelian groups. Isaac Rajagopal computed the range for integers for all k ≥ 3 in Possible sizes of sumsets (arXiv:2510.23022), as stated in Theorem 3 of Nathanson’s 2026 paper. In any nontrivial ordered abelian group an element g ≠ 0 has infinite order, so the embedding n ↦ ng carries every integer witness to a witness of the same size. This is the transfer used in Theorem 3 of the 2025 paper. Theorems 2 and 7 of that paper give the two bounds and exclude 3k − 1, proving the reverse inclusion. The trivial group has no k-element subset for k ≥ 6.",
+        "revision": "ab92404543d91710e9c86bf8ab4bc98e06ff3974",
+        "sha256": "13b83cb17b782d4389a8ff3aabc06db592878620c55f99ab59d364ff3def4a37"
+      },
+      "state": "preparing",
+      "target_digest": "f205095d92c726ab7310c4aadec6e8fa6054200953cc450f66b69ed59b74b57a"
+    }
+  }
 }
