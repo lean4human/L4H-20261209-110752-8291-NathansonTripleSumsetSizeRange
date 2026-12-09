@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The typeclass hypotheses also admit the one-element ordered group. Its range is treated by the Nontrivial G guard inside the equivalence.",
+      "clause": "ordered-group",
+      "conclusion": "The same membership equivalence is asserted separately in every group equipped with these structures.",
+      "definitions": "AddCommGroup gives the group laws and commutativity. LinearOrder gives totality. IsOrderedAddMonoid gives monotonicity of translation, and the inverse translation gives order reflection.",
+      "dependencies": "The order class is supplied by Mathlib.Algebra.Order.Monoid.Defs, and the group action by translation uses the inverse operation belonging to AddCommGroup.",
+      "hypotheses": "Translation is injective by cancellation, so preserving the non-strict order also preserves the strict order used by Nathanson. No Archimedean or discreteness hypothesis is imposed.",
+      "nonvacuity": "The integers with their usual addition and linear order instantiate all three structure assumptions.",
+      "quantifiers": "The outer binder ranges over every additive abelian group with a supplied translation-invariant linear order, at an arbitrary universe level.",
+      "scope_and_credit": "Nathanson 2025 §3 defines ordered groups by translation invariance. The introduction to §5 fixes an ordered additive abelian group for Problem 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cutoff includes k = 6. Sizes t are naturals because they are cardinalities, and negative integers are absent from both the size set and the displayed formula.",
+      "clause": "cardinality-and-quantifiers",
+      "conclusion": "The left side is exactly the membership predicate t ∈ R_G(3,k). The equivalence determines this predicate for every t and thus computes the whole range.",
+      "definitions": "Finset G enumerates finite subsets without multiplicity. Its card operation computes the cardinalities of both the candidate subset and the sumset.",
+      "dependencies": "Lean uses Finset.card and natural number order. The finite-set pointwise addition imports are sufficient to state the tested cardinality.",
+      "hypotheses": "The explicit 6 ≤ k matches the cutoff on integer k and implies A is nonempty whenever A.card = k.",
+      "nonvacuity": "At k = 6 in the integers, the set {0,1,2,3,4,5} has triple sumset [0,15], so t = 16 has an explicit witness.",
+      "quantifiers": "For every admissible G and each natural k and t, the existential witness A may depend on all three parameters. The threshold applies universally as an implication.",
+      "scope_and_credit": "The cutoff and the ordinary size set come from Problem 8 on p. 14. Nathanson defines R_G(h,k) on p. 2 and separately treats k = 3, 4, 5 on p. 14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A term a+a+a is included whenever a belongs to A. Commutativity and associativity of G make regrouping or permuting summands harmless.",
+      "clause": "ordinary-triple-sumset",
+      "conclusion": "The counted values are precisely the distinct elements of the ordinary h-fold sumset at h = 3.",
+      "definitions": "Expanding membership in the two pointwise additions yields a sum (a + b) + c with a, b and c in A. Finset canonicalizes equal output values into one member.",
+      "dependencies": "Mathlib.Algebra.Group.Pointwise.Finset.Basic supplies pointwise addition and its membership rule in the Pointwise scope. LinearOrder supplies decidable equality.",
+      "hypotheses": "All three summands belong to A. The definition includes triples with repeated summands and allows collisions of sums.",
+      "nonvacuity": "For the six-element arithmetic progression in the integers, repeated use of its least or greatest element gives both endpoints of its triple sumset.",
+      "quantifiers": "Each of the three summands ranges independently over the same finite set A, inside the existential witness for a size t.",
+      "scope_and_credit": "Nathanson 2025 p. 1 defines hA with summands that need not be distinct. Restricted sums are an independently defined object on the same page.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 6 the isolated value is 16 and the excluded successor is 17. A value t below 16 makes both numerical disjuncts false.",
+      "clause": "minimum-and-first-missing-size",
+      "conclusion": "Theorem 2 gives the lower endpoint 3k − 2, and Theorem 7 excludes 3k − 1. The remaining eligible values are at least 3k.",
+      "definitions": "In the first disjunct natural subtraction gives the ordinary integer value 3k − 2 since 3k ≥ 18. The disjunction encodes union with the interval.",
+      "dependencies": "The lower bound and the forbidden successor come from Nathanson 2025 §§3 and 5. Infinite order of g guarantees that the arithmetic progression retains all its terms.",
+      "hypotheses": "The applicable lower bound and first-gap theorem take h ≥ 3 and k ≥ 3. Here h = 3 and the frozen k ≥ 6 meets both hypotheses.",
+      "nonvacuity": "If g is a nonzero element of G, the image of the arithmetic progression [0,k−1] under n ↦ ng has k elements and realizes 3k − 2.",
+      "quantifiers": "For each k ≥ 6 the lower attained value and the missing next value are prescribed uniformly across all nontrivial ordered groups.",
+      "scope_and_credit": "Nathanson gives this minimum and gap in Theorems 2 and 7 and prints the resulting one-sided inclusion immediately before Theorem 8 on p. 14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 6 both 18 and the binomial endpoint 56 are included. The inequality at the upper endpoint excludes any larger t.",
+      "clause": "interval-and-realization",
+      "conclusion": "The upper bound in Nathanson 2025 Theorem 2 restricts every witness. In reverse, the integer classification supplies an A for each allowed value and its image in G has the same two cardinalities.",
+      "definitions": "The two non-strict comparisons represent the inclusive integer interval, and Nat.choose at arguments k+2 and 3 equals the usual binomial upper endpoint.",
+      "dependencies": "Mathlib.Data.Nat.Choose.Basic gives the binomial expression. The written realization argument combines the integer classification with the transfer of integer realizations in Nathanson 2025 Theorem 3.",
+      "hypotheses": "The transfer uses a nonzero element of an ordered group, which has infinite order. The integer classification assumes k ≥ 3 and therefore applies throughout the frozen range.",
+      "nonvacuity": "The integers realize every t in the interval by the cited theorem. An injective additive map sends each such finite witness and its triple sumset bijectively onto their images.",
+      "quantifiers": "Every natural t between the endpoints is asserted to have a witness for each k ≥ 6 in each nontrivial ordered group.",
+      "scope_and_credit": "Nathanson 2026 arXiv:2603.15556v4 §6 p. 5 states the integer formula as Theorem 3 and credits Isaac Rajagopal. §5 defines R(h,k) over the integers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even t = 3k − 2 cannot pass the guard for a trivial group. The cases k ≤ 1, where a trivial group could have witnesses, are outside the premise.",
+      "clause": "trivial-group",
+      "conclusion": "In the trivial case the existential predicate and the guarded formula are both false. In a nontrivial group the numeric formula gives membership.",
+      "definitions": "Nontrivial G means that G has two distinct elements. A group has a zero, so failure of Nontrivial G means the carrier has exactly one element.",
+      "dependencies": "The empty-range conclusion follows directly from Finset.card and the meaning of Nontrivial. It needs no hypothesis about embedding the integers into a one-element group.",
+      "hypotheses": "In a one-element group each finite subset has at most one member. This conflicts with the witness cardinality k ≥ 6.",
+      "nonvacuity": "The group with one element instantiates the outer structures. In nontrivial ordered groups integer multiples of a nonzero element supply sets of each required cardinality.",
+      "quantifiers": "The guard takes effect for each group and for every k ≥ 6 and every natural t, with no exception at the smallest k.",
+      "scope_and_credit": "The trivial branch follows from the definition of R_G(h,k) on p. 2. The nontrivial branch uses Nathanson’s ordered-group bounds and transfer together with Rajagopal’s integer range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "caff93013122524829c119c9c2df8ec731a3b4fcb6c8426d2243d6e41e2eb30e",
+  "repository": "lean4human/L4H-20261209-110752-8291-NathansonTripleSumsetSizeRange",
+  "reviewer_operation": "site-review-IfvzhkHOjY8FFJ9hpnHscjS5Go_XiyIilltFSyq0pME",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The pinned source asks to compute all ordinary triple-sumset sizes for k ≥ 6 in its fixed ordered additive abelian group. The frozen target expresses equality of size ranges as a membership equivalence, retaining the group structure, the cutoff, the existential finite subset and its ordinary triple sumset. For each witness, Nathanson 2025 Theorems 2 and 7 give the bounds and eliminate 3k − 1. For every allowed size, the integer formula credited to Isaac Rajagopal in Nathanson 2026 Theorem 3 gives a witness, and the transfer of Nathanson 2025 Theorem 3 applies via an infinite cyclic subgroup of any nontrivial ordered group. The trivial group admits no subset of the required size. These two inclusions and the trivial case cover the entire frozen statement.",
+  "source_digest": "13b83cb17b782d4389a8ff3aabc06db592878620c55f99ab59d364ff3def4a37",
+  "target_id": "proposition"
+}
