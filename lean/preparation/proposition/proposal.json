@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The total order on $G$ is invariant under translation.",
+      "id": "ordered-group",
+      "lean_fragment": "∀ (G : Type u) [AddCommGroup G] [LinearOrder G] [IsOrderedAddMonoid G]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $k\\ge 6$, Problem 8 asks for the possible values of $|3A|$ as $A$ ranges over the $k$-element subsets of an ordered additive abelian group $G$.",
+      "id": "cardinality-and-quantifiers",
+      "lean_fragment": "(k t : ℕ), 6 ≤ k →\n      ((∃ A : Finset G, A.card = k ∧ ((A + A) + A).card = t) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ordinary triple sumset is $3A=\\{a+b+c:a,b,c\\in A\\}$, with repetitions allowed.",
+      "id": "ordinary-triple-sumset",
+      "lean_fragment": "((A + A) + A).card = t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R_G(3,k)=\\{3k-2\\}\\cup[3k,\\binom{k+2}{3}].",
+      "id": "minimum-and-first-missing-size",
+      "lean_fragment": "t = 3 * k - 2 ∨ (3 * k ≤ t ∧ t ≤ (k + 2).choose 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The interval is inclusive and contains only integers.",
+      "id": "interval-and-realization",
+      "lean_fragment": "3 * k ≤ t ∧ t ≤ (k + 2).choose 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the trivial group, $R_G(3,k)=\\varnothing$.",
+      "id": "trivial-group",
+      "lean_fragment": "Nontrivial G ∧ (t = 3 * k - 2 ∨ (3 * k ≤ t ∧ t ≤ (k + 2).choose 3))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-ab92404543d91710e9c86bf8ab4bc98e06ff3974",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target fixes the exact membership equivalence for every ordered additive abelian group and every k at least six. The complete written deduction transfers the integer witnesses to nontrivial groups and computes the empty range for the trivial group.",
+      "credit": "Melvyn B. Nathanson posed Problem 8 in arXiv:2411.02365v5 §5 p. 14 and proved the bounds and first gap. Isaac Rajagopal obtained the integer classification, as stated in Nathanson’s arXiv:2603.15556v4 §6 Theorem 3, which cites Possible sizes of sumsets, reference [26].",
+      "motivation": "Ordinary double sumsets have consecutive attainable sizes in Nathanson’s 2025 Theorem 5. For triple sumsets, Theorem 7 shows that the size just above the minimum is missing. Problem 8 asks for the entire range when k is at least six.",
+      "statement": "For every integer $k\\ge 6$, Problem 8 asks for the possible values of $|3A|$ as $A$ ranges over the $k$-element subsets of an ordered additive abelian group $G$. Writing $R_G(3,k)$ for this set of sizes, the exact range for nontrivial $G$ is\n\n$$\nR_G(3,k)=\\{3k-2\\}\\cup[3k,\\binom{k+2}{3}].\n$$\n\nFor the trivial group, $R_G(3,k)=\\varnothing$.",
+      "title": "Nathanson’s Problem 8 on triple-sumset sizes in ordered abelian groups"
+    },
+    "zh": {
+      "contribution": "Lean 目标对每个有序加法阿贝尔群及每个至少为六的集合大小陈述完整的成员资格等价式。书面推导将整数见证搬到非平凡群，并说明平凡群的范围为空。",
+      "credit": "Melvyn B. Nathanson 在 arXiv:2411.02365v5 第 5 节第 14 页提出第 8 题，并证明上下界及首个缺口。Isaac Rajagopal 给出整数分类，Nathanson 2026 年论文定理 3 陈述该结果并引用文献 [26]。",
+      "motivation": "Nathanson 2025 年论文的定理 5 说明普通二重和集的可达大小连续。三重和集的最小值之后出现一个缺口。第 8 题要求计算至少六元时的完整大小范围。",
+      "statement": "对每个整数 $k\\ge 6$，第 8 题要求确定有序加法阿贝尔群 $G$ 的所有 $k$ 元子集 $A$ 的三重和集大小 $|3A|$ 能取哪些值。以 $R_G(3,k)$ 记这些大小组成的集合。当 $G$ 非平凡时，精确范围为\n\n$$\nR_G(3,k)=\\{3k-2\\}\\cup[3k,\\binom{k+2}{3}].\n$$\n\n当 $G$ 是平凡群时，$R_G(3,k)=\\varnothing$。",
+      "title": "Nathanson 第 8 题：有序阿贝尔群中三重和集的大小范围"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-110752-8291-NathansonTripleSumsetSizeRange",
+  "review_scope": {
+    "boundary_cases": "The target includes k = 6 and both interval endpoints. The minimum 3k − 2 is included and 3k − 1 is excluded. The trivial group yields an empty range already at k = 6.",
+    "correspondence": {
+      "conclusion": "The attainable sizes in nontrivial G are exactly the singleton 3k − 2 together with every integer from 3k through the binomial coefficient (k+2 choose 3). The trivial group has empty range.",
+      "correspondence": "The additive and order classes encode the group structure. Finset.card and pointwise addition encode the size witness, and the guarded disjunction describes membership in the displayed range in both directions.",
+      "definitions": "The ordinary triple sumset uses three possibly repeated elements of a finite subset. Its attainable sizes constitute R_G(3,k). The interval includes both integer endpoints.",
+      "hypotheses": "G is an additive abelian group with a translation-invariant total order, and k ≥ 6. A witness is a finite subset of G with cardinality exactly k.",
+      "reviewer": "site-review-IfvzhkHOjY8FFJ9hpnHscjS5Go_XiyIilltFSyq0pME",
+      "scope": "Problem 8 fixes h = 3 and k ≥ 6. Its full written answer uses Theorems 2, 3 and 7 of the 2025 paper together with the theorem credited to Rajagopal in the 2026 paper.",
+      "source_statement": "Nathanson 2025, arXiv:2411.02365v5 §5 p. 14, Problem 8. The ordered-group hypothesis is at §5 p. 11 and the definitions are on pp. 1–2."
+    },
+    "dependencies": "The Lean target uses the Mathlib definitions of pointwise finite-set addition, ordered addition and natural binomial coefficients. The written derivation applies the named literature theorems from the pinned papers.",
+    "domains": "The type ranges over any universe of ordered additive abelian groups. The natural numbers k and t encode the integer cardinalities of A and 3A, and each A is a finite subset of the selected group.",
+    "nonvacuity": "The integers instantiate the hypotheses. For each nontrivial ordered group a nonzero element generates an infinite cyclic subgroup, so positive cardinalities k are realized by finite arithmetic progressions.",
+    "preparer": "site-publication-ab92404543d91710e9c86bf8ab4bc98e06ff3974",
+    "reviewer": "site-review-IfvzhkHOjY8FFJ9hpnHscjS5Go_XiyIilltFSyq0pME",
+    "source_sha256": "13b83cb17b782d4389a8ff3aabc06db592878620c55f99ab59d364ff3def4a37",
+    "target_digest": "f205095d92c726ab7310c4aadec6e8fa6054200953cc450f66b69ed59b74b57a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Melvyn B. Nathanson"
+    ],
+    "locator": "arXiv:2411.02365v5, p. 14, §5, Problem 8. See pp. 1–2 for the definitions and p. 11 for the ordered-group hypothesis. The integer formula is stated in arXiv:2603.15556v4, p. 5, §6, Theorem 3, credited to Isaac Rajagopal.",
+    "path": "README.md",
+    "prior_credit": "Melvyn B. Nathanson posed Problem 8 for ordered additive abelian groups. Isaac Rajagopal computed the range for integers for all k ≥ 3 in Possible sizes of sumsets (arXiv:2510.23022), as stated in Theorem 3 of Nathanson’s 2026 paper. In any nontrivial ordered abelian group an element g ≠ 0 has infinite order, so the embedding n ↦ ng carries every integer witness to a witness of the same size. This is the transfer used in Theorem 3 of the 2025 paper. Theorems 2 and 7 of that paper give the two bounds and exclude 3k − 1, proving the reverse inclusion. The trivial group has no k-element subset for k ≥ 6.",
+    "revision": "ab92404543d91710e9c86bf8ab4bc98e06ff3974",
+    "sha256": "13b83cb17b782d4389a8ff3aabc06db592878620c55f99ab59d364ff3def4a37"
+  },
+  "source_digest": "13b83cb17b782d4389a8ff3aabc06db592878620c55f99ab59d364ff3def4a37",
+  "sources": {
+    "README.md": {
+      "sha256": "13b83cb17b782d4389a8ff3aabc06db592878620c55f99ab59d364ff3def4a37"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Pointwise.Finset.Basic\nimport Mathlib.Algebra.Order.Monoid.Defs\nimport Mathlib.Data.Nat.Choose.Basic\n\nopen scoped Pointwise\n\nuniverse u\n\n/-- The exact size range for ordinary triple sumsets in an ordered abelian group. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type u) [AddCommGroup G] [LinearOrder G] [IsOrderedAddMonoid G]\n    (k t : ℕ), 6 ≤ k →\n      ((∃ A : Finset G, A.card = k ∧ ((A + A) + A).card = t) ↔\n        (Nontrivial G ∧ (t = 3 * k - 2 ∨ (3 * k ≤ t ∧ t ≤ (k + 2).choose 3))))\n",
+    "state": "preparing",
+    "target_digest": "f205095d92c726ab7310c4aadec6e8fa6054200953cc450f66b69ed59b74b57a"
+  },
+  "target_id": "proposition"
+}
